@@ -32,10 +32,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build (with /arsam/ base path)
+      - name: Build (with /Arsam/ base path)
         run: npm run build
         env:
-          BASE_PATH: /arsam/
+          BASE_PATH: /Arsam/
 
       - name: SPA fallback — copy index.html as 404.html
         # GitHub Pages bilinmeyen path'lerde 404.html serv eder.

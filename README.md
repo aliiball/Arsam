@@ -122,7 +122,7 @@ Detay: `design.md`.
 
 Repo `main` branch'e her push'ta otomatik deploy. Workflow: `.github/workflows/deploy-pages.yml`.
 
-**Yayın URL'i:** `https://<github-username>.github.io/arsam/`
+**Yayın URL'i:** `https://<github-username>.github.io/Arsam/`
 
 ### İlk deploy adımları (bir kerelik)
 
@@ -134,7 +134,7 @@ Repo `main` branch'e her push'ta otomatik deploy. Workflow: `.github/workflows/d
 ### Path konfigürasyonu
 
 - Local dev: `BASE_PATH` boş → tüm path'ler `/`'tan başlar
-- GitHub Actions build: `BASE_PATH=/arsam/` → asset'ler `/arsam/...` olur
+- GitHub Actions build: `BASE_PATH=/Arsam/` → asset'ler `/Arsam/...` olur
 - `vite.config.ts` ve `react-router.config.ts` env'i okur, otomatik ayarlar
 
 ### SPA fallback

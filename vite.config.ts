@@ -4,7 +4,7 @@ import tsconfigPaths from "vite-tsconfig-paths";
 
 // GitHub Pages alt-path desteği:
 // - Local dev: BASE_PATH boş → base "/"
-// - GitHub Actions build: BASE_PATH=/arsam/ → base "/arsam/"
+// - GitHub Actions build: BASE_PATH=/Arsam/ → base "/Arsam/"
 const baseFromEnv = process.env.BASE_PATH;
 const base = baseFromEnv
   ? baseFromEnv.endsWith("/")
