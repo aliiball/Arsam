@@ -1,0 +1,144 @@
+// Glassmorphism primitives — sahibinden-v2/design.md kurallarına göre
+// design.md Bölüm 4: minimum blur 14px, saturate 180%, --glass-* değişkenleri zorunlu
+
+@use "tokens" as *;
+
+// ---------------- Soft warm gradient background (mesh-bg) ----------------
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: $z-mesh;
+  pointer-events: none;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(at 18% 20%, rgba(229, 220, 205, 0.55) 0, transparent 45%),
+    radial-gradient(at 80% 25%, rgba(242, 237, 227, 0.45) 0, transparent 50%),
+    radial-gradient(at 25% 80%, rgba(255, 252, 247, 0.40) 0, transparent 55%),
+    linear-gradient(180deg, $cream-50 0%, $cream-100 100%);
+
+  .dark & {
+    background:
+      radial-gradient(at 18% 20%, rgba(75, 66, 57, 0.55) 0, transparent 45%),
+      radial-gradient(at 80% 25%, rgba(70, 61, 52, 0.45) 0, transparent 50%),
+      radial-gradient(at 25% 80%, rgba(91, 81, 69, 0.35) 0, transparent 55%),
+      linear-gradient(180deg, $brown-900 0%, $brown-800 100%);
+  }
+}
+
+// ---------------- Core glass material ----------------
+.glass {
+  position: relative;
+  background: var(--glass-tint);
+  backdrop-filter: blur($glass-blur) saturate($glass-saturate);
+  -webkit-backdrop-filter: blur($glass-blur) saturate($glass-saturate);
+  border: 1px solid var(--glass-highlight);
+  border-bottom-color: var(--glass-highlight-soft);
+  border-radius: $radius-md;
+  box-shadow: var(--glass-shadow);
+  transition:
+    box-shadow $dur-base $ease-glass,
+    border-color $dur-base $ease-glass,
+    transform $dur-quick $ease-glass;
+  isolation: isolate;
+  color: var(--glass-text);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      var(--glass-highlight) 0%,
+      transparent 28%,
+      transparent 100%
+    );
+    opacity: 0.45;
+    mix-blend-mode: overlay;
+    z-index: 1;
+  }
+
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+// ---------------- Glass nav (header / sticky bar) ----------------
+.glass-nav {
+  @extend .glass;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  backdrop-filter: blur($glass-blur-lg) saturate($glass-saturate);
+  -webkit-backdrop-filter: blur($glass-blur-lg) saturate($glass-saturate);
+}
+
+// ---------------- Glass chip / pill ----------------
+.glass-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: $radius-pill;
+  background: var(--glass-tint);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-highlight-soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--glass-text);
+  transition: background $dur-quick $ease-glass, transform $dur-quick $ease-glass;
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+// ---------------- Glass button ----------------
+.glass-btn {
+  @extend .glass-chip;
+  cursor: pointer;
+  user-select: none;
+  padding: 0.4rem 0.875rem;
+}
+
+// ---------------- Glass surface (modal-like, deep blur) ----------------
+.glass-surface {
+  @extend .glass;
+  backdrop-filter: blur($glass-blur-lg) saturate($glass-saturate);
+  -webkit-backdrop-filter: blur($glass-blur-lg) saturate($glass-saturate);
+  border-radius: $radius-lg;
+}
+
+// ---------------- Accessibility fallbacks (design.md Bölüm 4) ----------------
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-chip,
+  .glass-btn,
+  .glass-nav,
+  .glass-surface {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: hsl(var(--card));
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass,
+  .glass-chip,
+  .glass-btn,
+  .glass-nav,
+  .glass-surface {
+    border-color: hsl(var(--foreground) / 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass {
+    transition: none;
+  }
+}

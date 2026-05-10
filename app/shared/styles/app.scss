@@ -1,0 +1,81 @@
+@use "tokens" as *;
+@use "glass";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// ---------------- Global resets / typography ----------------
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// design.md Bölüm 3: serif sadece h1/h3 panel ve kart başlıkları
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: "Lora", ui-serif, Georgia, "Times New Roman", serif;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+code,
+kbd,
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+}
+
+// design.md Bölüm 1: italik yasak
+em,
+i {
+  font-style: normal;
+  font-weight: 500;
+}
+
+// ---------------- Utility — line clamp ----------------
+.line-clamp-2,
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-2 { -webkit-line-clamp: 2; }
+.line-clamp-3 { -webkit-line-clamp: 3; }
+
+// ---------------- Sticky scroll offset for anchor jumps ----------------
+.scroll-mt-32 { scroll-margin-top: 8rem; }
+
+// ---------------- Print ----------------
+@media print {
+  .mesh-bg,
+  header,
+  footer {
+    display: none !important;
+  }
+  .glass,
+  .glass-surface,
+  .glass-nav {
+    background: white !important;
+    box-shadow: none !important;
+    border: 1px solid $cream-300 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

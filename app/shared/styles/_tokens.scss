@@ -1,0 +1,112 @@
+// Workshop design tokens — sahibinden-v2/design.md'ye uyumlu warm cream/brown sistemi
+// HSL formatında saklanır; Tailwind config bu CSS değişkenlerine `hsl(var(--x) / <alpha>)` ile bağlanır.
+
+// ---------------- CSS değişkenleri (Tailwind ile entegrasyon) ----------------
+:root {
+  // Light tema — açık, havadar warm cream
+  --background: 36 38% 98%;       // #FBF8F2 — sayfa zemini
+  --foreground: 28 14% 22%;       // #3F362D — warm ink
+  --card: 36 40% 100%;            // #FFFCF7 — kart yüzeyi
+  --card-foreground: 28 14% 22%;  // ana yazı
+  --muted: 34 22% 95%;            // #F2EDE3 — yumuşak arka plan
+  --muted-foreground: 28 8% 48%;  // #847B70 — ikincil yazı
+  --border: 32 20% 90%;           // #E5DCCD — ayraç çizgi
+  --input: 32 20% 90%;
+  --ring: 28 14% 22%;
+
+  // Vurgu — design.md Bölüm 5: light'ta KOYU KAHVE, dark'ta KREM
+  --accent: 22 10% 26%;             // #4F4034 — dark coffee
+  --accent-foreground: 36 28% 92%;  // krem yazı
+
+  // Köşe yarıçapı temel ölçek (design.md Bölüm 6)
+  --radius: 0.75rem;               // 12px → rounded-xl baseline
+
+  // Glassmorphism (design.md Bölüm 4) — light tema
+  --glass-tint: rgba(255, 251, 246, 0.55);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+  --glass-highlight-soft: rgba(255, 255, 255, 0.35);
+  --glass-shadow: 0 8px 24px rgba(80, 60, 40, 0.10), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  --glass-text: hsl(28 14% 22%);
+
+  // Chart palette — design.md "soğuk ton yasağı" sınırlı esnetilir (sadece veri görselinde).
+  // Warm-leaning sıralama: koyu kahve → bakır → solgun krem → sıcak yeşil → solgun lavanta.
+  // Light mode'da yeterince kontrastlı, dark'ta canlı.
+  --chart-1: 28 24% 32%;     // dark coffee
+  --chart-2: 22 38% 52%;     // burnt sienna
+  --chart-3: 36 28% 70%;     // tan
+  --chart-4: 88 18% 48%;     // sage
+  --chart-5: 280 14% 58%;    // muted lavender
+  --chart-grid: 32 20% 88%;
+  --chart-line-primary: 22 10% 26%;
+}
+
+.dark {
+  // Dark tema — yumuşak warm brown, açık ağırlıklı (design.md "mağara hissi yasak")
+  --background: 28 10% 22%;        // #3D352D
+  --foreground: 36 28% 92%;        // #F1E8D6
+  --card: 28 10% 26%;              // #463D34
+  --card-foreground: 36 28% 92%;
+  --muted: 28 10% 28%;             // #4B4239
+  --muted-foreground: 32 18% 76%;  // #C9BDA8
+  --border: 28 10% 34%;            // #5B5145
+  --input: 28 10% 34%;
+  --ring: 36 28% 92%;
+
+  // Vurgu — dark'ta krem, üzerinde dark brown yazı
+  --accent: 36 32% 87%;             // #ECE2D0 — krem
+  --accent-foreground: 22 10% 26%;  // dark brown yazı
+
+  --glass-tint: rgba(70, 60, 52, 0.55);
+  --glass-highlight: rgba(255, 240, 220, 0.18);
+  --glass-highlight-soft: rgba(255, 240, 220, 0.08);
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 240, 220, 0.10) inset;
+  --glass-text: hsl(36 28% 92%);
+
+  // Chart palette — dark mode (daha yumuşak ama hâlâ ayırt edilebilir)
+  --chart-1: 36 32% 78%;     // bright cream
+  --chart-2: 22 50% 62%;     // warm copper
+  --chart-3: 28 18% 58%;     // taupe
+  --chart-4: 88 22% 62%;     // sage light
+  --chart-5: 280 18% 70%;    // soft lavender
+  --chart-grid: 28 10% 38%;
+  --chart-line-primary: 36 28% 88%;
+}
+
+// ---------------- Sass-side palette (SCSS dosyaları için referans) ----------------
+$cream-50: #FBF8F2;
+$cream-100: #FFFCF7;
+$cream-200: #F2EDE3;
+$cream-300: #E5DCCD;
+$cream-400: #C9BDA8;
+$ink-700: #847B70;
+$ink-800: #5B5145;
+$ink-900: #3F362D;
+$brown-700: #4B4239;
+$brown-800: #463D34;
+$brown-900: #3D352D;
+$coffee: #4F4034;
+
+// ---------------- Glass material parametreleri ----------------
+$glass-blur: 14px;       // design.md min 14px
+$glass-blur-lg: 20px;
+$glass-saturate: 180%;
+$glass-noise-opacity: 0.025;
+
+// ---------------- Geometry (design.md Bölüm 6) ----------------
+$radius-sm: 8px;         // mini icon kutu (avatar/lozenge)
+$radius-md: 12px;        // buton/badge, panel/modal
+$radius-lg: 16px;        // kart
+$radius-pill: 9999px;    // pill / chip
+
+// ---------------- Motion ----------------
+$ease-glass: cubic-bezier(0.16, 1, 0.3, 1);
+$dur-quick: 0.18s;
+$dur-base: 0.32s;
+$dur-slow: 0.56s;
+
+// ---------------- Z-index ----------------
+$z-mesh: 0;
+$z-content: 10;
+$z-header: 50;
+$z-drawer: 60;
+$z-toast: 100;

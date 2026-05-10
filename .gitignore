@@ -1,0 +1,41 @@
+# Bağımlılıklar
+node_modules/
+
+# Build çıktıları
+build/
+dist/
+
+# Vite ve RR7 cache
+.vite/
+.react-router/
+.cache/
+
+# Env (asla commit etme)
+.env
+.env.local
+.env.*.local
+
+# Claude Code (local)
+.claude/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+
+# Loglar
+*.log
+npm-debug.log*
+
+# Coverage / test artifact'leri
+coverage/
+.nyc_output/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Vite ephemeral config snapshot dosyaları
+vite.config.ts.timestamp-*
