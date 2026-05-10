@@ -44,6 +44,9 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
+        with:
+          # Eğer Settings'te Pages henüz aktif değilse otomatik etkinleştir
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
